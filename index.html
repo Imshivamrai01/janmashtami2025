@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shree Krishna Janmashtami</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Tangerine:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4169e1;
+            --secondary: #7b68ee;
+            --accent: #ff8c00;
+            --text: #2c3e50;
+            --light: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1e2a78 0%, #3b5998 50%, #e6bc00 100%);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-title {
+            font-family: 'Tangerine', cursive;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .leela-card {
+            transform: perspective(1000px) rotateY(0deg);
+            transition: all 0.5s ease;
+            transform-style: preserve-3d;
+        }
+        
+        .leela-card:hover {
+            transform: perspective(1000px) rotateY(15deg) scale(1.05);
+        }
+        
+        .peacock-feather {
+            background: linear-gradient(135deg, 
+                #3a5fcd 0%, 
+                #4169e1 20%, 
+                #1e90ff 40%, 
+                #00bfff 60%, 
+                #00ced1 80%, 
+                #7fffd4 100%);
+            background-size: 400% 400%;
+            animation: gradient 10s ease infinite;
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-2 {
+            animation: float 5s ease-in-out infinite 1s;
+        }
+        
+        .floating-3 {
+            animation: float 4s ease-in-out infinite 2s;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .certificate {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(240,248,255,0.9) 100%);
+            background-image: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.2) 0%, transparent 20%);
+            color: var(--text);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .certificate::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0e923d62-0dce-46a2-b263-3765cbe7cd54.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+        
+        .signature {
+            font-family: 'Tangerine', cursive;
+        }
+        
+        .btn-share {
+            transition: all 0.3s ease;
+        }
+        
+        .btn-share:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            border-radius: 3px;
+        }
+        
+        .animate-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .footer-name {
+            font-family: 'Tangerine', cursive;
+            font-size: 2.5rem;
+            background: linear-gradient(to right, #ff8c00, #ffd700, #4169e1, #7b68ee);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: colorShift 5s linear infinite;
+        }
+        
+        @keyframes colorShift {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .leela-card {
+                width: 100%;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body class="relative">
+    <!-- Floating elements for decoration -->
+    <div class="absolute top-10 left-10 w-16 h-16 rounded-full bg-yellow-200 opacity-20 floating"></div>
+    <div class="absolute bottom-1/4 right-20 w-24 h-24 rounded-full bg-blue-200 opacity-20 floating-2"></div>
+    <div class="absolute top-1/3 right-1/4 w-20 h-20 rounded-full bg-white opacity-20 floating-3"></div>
+    
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center p-8">
+        <div class="glass p-8 md:p-12 max-w-4xl w-full text-center animate-in">
+            <h1 class="hero-title text-6xl md:text-8xl mb-6 text-yellow-200">
+                Shree Krishna Janmashtami
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 leading-relaxed">
+                Celebrating the divine birth of Lord Krishna, the embodiment of love, joy, and wisdom
+            </p>
+            <div class="flex justify-center">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/527dfad8-c7cf-445c-af92-8b4e6ad53f29.png" 
+                     alt="Adorable baby Krishna with blue skin holding butter in his small hands, wearing golden jewelry and peacock feather crown" 
+                     class="rounded-lg shadow-xl w-full max-w-md border-4 border-yellow-200">
+            </div>
+        </div>
+    </section>
+    
+    <!-- Krishna Leelas Section -->
+    <section class="py-16 px-4 md:px-8 max-w-6xl mx-auto">
+        <h2 class="section-title text-4xl font-bold mb-12 text-center text-yellow-200">Divine Leelas of Shree Krishna</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Janma Leela -->
+            <div class="leela-card glass p-6 rounded-xl">
+                <div class="mb-4 overflow-hidden rounded-lg">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/75f08acd-6855-4d13-96ad-4cbe4b39ddbc.png" 
+                         alt="Divine midnight scene of Krishna's birth in Mathura prison with Vasudev and Devaki worshipping the divine infant" 
+                         class="w-full h-48 object-cover">
+                </div>
+                <h3 class="text-2xl font-semibold mb-2 text-yellow-200">Janma Leela</h3>
+                <p class="text-gray-200 mb-4">The divine birth of Lord Krishna at midnight in Mathura prison, bringing hope and joy to the world.</p>
+                <div class="glass mt-4 p-3 rounded-lg">
+                    <p class="italic text-center">"Whenever righteousness wanes and unrighteousness increases, I manifest myself."</p>
+                    <p class="text-right text-sm mt-2">— Bhagavad Gita 4.7</p>
+                </div>
+            </div>
+            
+            <!-- Nandgaon Agaman -->
+            <div class="leela-card glass p-6 rounded-xl">
+                <div class="mb-4 overflow-hidden rounded-lg">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0c66585c-cfc0-4f50-9dfa-7337fc470fc5.png" 
+                         alt="Vasudev carrying baby Krishna across Yamuna river in stormy night with snake protecting them" 
+                         class="w-full h-48 object-cover">
+                </div>
+                <h3 class="text-2xl font-semibold mb-2 text-yellow-200">Nandgaon Agaman</h3>
+                <p class="text-gray-200 mb-4">The journey from Mathura to Gokul where Vasudeva carries baby Krishna across the raging Yamuna.</p>
+                <div class="glass mt-4 p-3 rounded-lg">
+                    <p class="italic text-center">"The Lord protects those who are devoted to Him."</p>
+                    <p class="text-right text-sm mt-2">— Bhagavad Gita 9.22</p>
+                </div>
+            </div>
+            
+            <!-- Putana Vadh -->
+            <div class="leela-card glass p-6 rounded-xl">
+                <div class="mb-4 overflow-hidden rounded-lg">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b687129f-b0f0-43ce-8124-639cce5edf20.png" 
+                         alt="Baby Krishna sucking life from demoness Putana who appears in form of beautiful woman with poisoned milk" 
+                         class="w-full h-48 object-cover">
+                </div>
+                <h3 class="text-2xl font-semibold mb-2 text-yellow-200">Putana Vadh</h3>
+                <p class="text-gray-200 mb-4">Krishna defeats the demoness Putana who tried to poison Him, granting her salvation.</p>
+                <div class="glass mt-4 p-3 rounded-lg">
+                    <p class="italic text-center">"Even the worst sinners can attain the Supreme if they surrender unto Me."</p>
+                    <p class="text-right text-sm mt-2">— Bhagavad Gita 9.30</p>
+                </div>
+            </div>
+            
+            <!-- Shaktasur Vadh -->
+            <div class="leela-card glass p-6 rounded-xl">
+                <div class="mb-4 overflow-hidden rounded-lg">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/44e18e34-04e3-4170-90e2-adc51cbf2a03.png" 
+                         alt="Baby Krishna kicking the demon Shaktasur who attacked him in form of a whirlwind" 
+                         class="w-full h-48 object-cover">
+                </div>
+                <h3 class="text-2xl font-semibold mb-2 text-yellow-200">Shaktasur Vadh</h3>
+                <p class="text-gray-200 mb-4">Little Krishna destroys the demon Shaktasura who came in the form of a deadly whirlwind.</p>
+                <div class="glass mt-4 p-3 rounded-lg">
+                    <p class="italic text-center">"I am the strength of the strong, devoid of passion and desire."</p>
+                    <p class="text-right text-sm mt-2">— Bhagavad Gita 7.11</p>
+                </div>
+            </div>
+            
+            <!-- Makhan Chori -->
+            <div class="leela-card glass p-6 rounded-xl">
+                <div class="mb-4 overflow-hidden rounded-lg">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cfee94a5-feee-4341-a692-31447122dc68.png" 
+                         alt="Mischievous young Krishna stealing butter from hanging pot while standing on shoulders of friends" 
+                         class="w-full h-48 object-cover">
+                </div>
+                <h3 class="text-2xl font-semibold mb-2 text-yellow-200">Makhan Chori</h3>
+                <p class="text-gray-200 mb-4">Young Krishna's playful butter-stealing adventures that stole the hearts of the Gopis.</p>
+                <div class="glass mt-4 p-3 rounded-lg">
+                    <p class="italic text-center">"For those who worship Me with love, I give the wisdom by which they can come to Me."</p>
+                    <p class="text-right text-sm mt-2">— Bhagavad Gita 10.10</p>
+                </div>
+            </div>
+            
+            <!-- Govardhan Leela -->
+            <div class="leela-card glass p-6 rounded-xl">
+                <div class="mb-4 overflow-hidden rounded-lg">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2ef2740e-43a1-4a6e-89aa-399485610b0d.png" 
+                         alt="Young Krishna lifting entire Govardhan mountain on his little finger to protect villagers from Indra's wrath" 
+                         class="w-full h-48 object-cover">
+                </div>
+                <h3 class="text-2xl font-semibold mb-2 text-yellow-200">Govardhan Leela</h3>
+                <p class="text-gray-200 mb-4">Krishna lifts Govardhan Hill to protect the villagers from Indra's torrential rains.</p>
+                <div class="glass mt-4 p-3 rounded-lg">
+                    <p class="italic text-center">"I am the support of all elements, the source of all worlds."</p>
+                    <p class="text-right text-sm mt-2">— Bhagavad Gita 7.6</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Bhagavad Gita Shlokas Section -->
+    <section class="py-16 px-4 md:px-8 max-w-4xl mx-auto">
+        <div class="glass p-8 rounded-xl">
+            <h2 class="section-title text-4xl font-bold mb-8 text-center text-yellow-200">Wisdom from Bhagavad Gita</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="peacock-feather p-6 rounded-lg animate-in">
+                    <p class="italic text-lg mb-2">"The soul is never born nor dies at any time. Soul has not come into being, does not come into being, and will not come into being."</p>
+                    <p class="text-right font-medium">— 2.20</p>
+                </div>
+                
+                <div class="peacock-feather p-6 rounded-lg animate-in" style="animation-delay: 0.2s">
+                    <p class="italic text-lg mb-2">"Perform your duty equipoised, O Arjuna, abandoning all attachment to success or failure. Such equanimity is called yoga."</p>
+                    <p class="text-right font-medium">— 2.48</p>
+                </div>
+                
+                <div class="peacock-feather p-6 rounded-lg animate-in" style="animation-delay: 0.4s">
+                    <p class="italic text-lg mb-2">"Whenever there is a decline in righteousness and an increase in unrighteousness, O Arjuna, at that time I manifest myself on earth."</p>
+                    <p class="text-right font-medium">— 4.7</p>
+                </div>
+                
+                <div class="peacock-feather p-6 rounded-lg animate-in" style="animation-delay: 0.6s">
+                    <p class="italic text-lg mb-2">"I am the taste of water, the light of the sun and moon, the sacred syllable OM in all the Vedas."</p>
+                    <p class="text-right font-medium">— 7.8</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Certificate Generator Section -->
+    <section class="py-16 px-4 md:px-8 max-w-4xl mx-auto">
+        <div class="glass p-8 rounded-xl text-center animate-in">
+            <h2 class="section-title text-4xl font-bold mb-8 text-yellow-200">Receive Your Divine Blessing</h2>
+            <p class="text-xl mb-8">Enter your name to receive a personalized Janmashtami blessing</p>
+            
+            <div class="max-w-md mx-auto mb-8">
+                <input type="text" id="userName" placeholder="Enter your name" 
+                       class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 border border-yellow-200 focus:outline-none focus:ring-2 focus:ring-yellow-200 text-white placeholder-gray-300">
+                <button id="generateBtn" class="mt-4 px-6 py-3 bg-yellow-500 hover:bg-yellow-400 text-black font-bold rounded-lg transition-all transform hover:scale-105">
+                    Generate Blessing
+                </button>
+            </div>
+            
+            <div id="certificateContainer" class="hidden">
+                <div class="certificate p-8 md:p-12 rounded-xl shadow-2xl text-center relative overflow-hidden">
+                    <div class="peacock-feather absolute top-0 left-0 w-full h-1 opacity-50"></div>
+                    <div class="peacock-feather absolute bottom-0 left-0 w-full h-1 opacity-50"></div>
+                    
+                    <h3 class="text-3xl font-bold mb-2 text-blue-800">Shree Krishna Janmashtami Blessing</h3>
+                    <p class="text-lg mb-6 text-gray-700">From the divine leelas of Lord Krishna</p>
+                    
+                    <div class="my-6 w-32 h-32 mx-auto overflow-hidden rounded-full border-4 border-yellow-400">
+                        <img id="dynamicImage" src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/88c760d4-e325-4759-9bc9-91176db7a84b.png" 
+                             alt="Dynamic image of Lord Krishna based on selected blessing" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    
+                    <p id="blessingText" class="text-xl italic my-8 px-4 py-6 bg-white bg-opacity-50 rounded-lg text-gray-800">
+                        <!-- Generated blessing will appear here -->
+                    </p>
+                    
+                    <div class="mt-8">
+                        <p class="text-lg text-gray-700">With divine blessings on the occasion of Janmashtami</p>
+                        <div class="mt-6">
+                            <div class="w-24 h-1 bg-blue-800 mx-auto mb-2"></div>
+                            <p class="signature text-4xl text-blue-800" id="displayName">Your Name</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-12 flex justify-center space-x-4">
+                        <button id="downloadBtn" class="btn-share px-6 py-2 bg-green-600 text-white rounded-lg">
+                            Download Blessing
+                        </button>
+                        <button id="shareBtn" class="btn-share px-6 py-2 bg-blue-600 text-white rounded-lg">
+                            Share via WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-12 px-4 text-center">
+        <div class="glass p-6 max-w-2xl mx-auto rounded-xl">
+            <p class="text-lg mb-2">Created with devotion and love for Lord Krishna</p>
+            <p class="text-xl">Made by <span class="footer-name">Shivam Rai</span></p>
+            <p class="text-sm mt-4 opacity-70">May Lord Krishna's blessings be with you always</p>
+        </div>
+    </footer>
+
+    <script>
+        // Certificate Generator Logic
+        const blessings = [
+            {
+                text: "Just as Krishna showed us the path of righteousness, may your life be filled with divine guidance and wisdom. {} your faith is your strength.",
+                image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/60a7c08d-8343-437d-aa69-bb72d7ca23ed.png"
+            },
+            {
+                text: "Like little Krishna who lifted Govardhan, may you {} have the strength to overcome all challenges in life with His blessings.",
+                image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6e48cb48-f4fe-4900-ac1d-4275ce77eb22.png"
+            },
+            {
+                text: "May {} dance to the tunes of life as gracefully as Krishna danced on Kaliya Naag, transforming poison into nectar.",
+                image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/dc2cf474-651c-4120-82da-88b005ccbe93.png"
+            },
+            {
+                text: "As Krishna brought joy to Gokul, may your life {} be filled with happiness, love, and spiritual abundance.",
+                image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3f51cdf0-f175-4558-82dd-60ab786bddb5.png"
+            },
+            {
+                text: "May {}'s life be as radiant and full of wisdom as the eternal teachings of Bhagavad Gita spoken by Lord Krishna.",
+                image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/fce258bb-94a7-41c6-9ad1-12a4d6a1b2e3.png"
+            }
+        ];
+        
+        document.getElementById('generateBtn').addEventListener('click', function() {
+            const userName = document.getElementById('userName').value.trim();
+            if (!userName) {
+                alert('Please enter your name to receive the blessing');
+                return;
+            }
+            
+            const randomBlessing = blessings[Math.floor(Math.random() * blessings.length)];
+            const blessingText = randomBlessing.text.replace('{}', userName);
+            
+            document.getElementById('blessingText').textContent = blessingText;
+            document.getElementById('displayName').textContent = userName;
+            document.getElementById('dynamicImage').src = randomBlessing.image;
+            document.getElementById('dynamicImage').alt = `Blessing image for ${userName} showing ${randomBlessing.image.includes('Guidance') ? 'divine guidance' : 
+                                                         randomBlessing.image.includes('Strength') ? 'strength of Govardhan' : 
+                                                         randomBlessing.image.includes('Dancing') ? 'Krishna dancing' : 
+                                                         randomBlessing.image.includes('Joy') ? 'joy of Gokul' : 'wisdom of Gita'}`;
+            
+            document.getElementById('certificateContainer').classList.remove('hidden');
+            
+            // Scroll to certificate
+            document.getElementById('certificateContainer').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // Download Certificate
+        document.getElementById('downloadBtn').addEventListener('click', function() {
+            alert('Certificate download functionality would be implemented here in a production environment');
+            // In a real implementation, this would use html2canvas or similar library
+            // to convert the certificate div to an image and download it
+        });
+        
+        // Share via WhatsApp
+        document.getElementById('shareBtn').addEventListener('click', function() {
+            const userName = document.getElementById('userName').value.trim();
+            const blessingText = document.getElementById('blessingText').textContent;
+            const shareText = `I received this divine blessing for Krishna Janmashtami:\n\n"${blessingText}"\n\nGet yours at: ${window.location.href}`;
+            
+            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+            window.open(whatsappUrl, '_blank');
+        });
+        
+        // Animation on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.leela-card, .peacock-feather, .certificate').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
+
